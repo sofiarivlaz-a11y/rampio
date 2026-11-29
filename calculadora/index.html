@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de paralización · Art. 22 Ley 15/2009 · Rampio</title>
+<meta name="description" content="Calcula cuánto te deben por una espera en carga o descarga: la primera hora no cuenta, cada hora o fracción se paga a 2 × IPREM, con tope de 10 h al día.">
+<link rel="canonical" href="https://rampio.me/calculadora/">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rampio">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Calculadora de paralización · Art. 22 Ley 15/2009 · Rampio">
+<meta property="og:description" content="Calcula cuánto te deben por una espera en carga o descarga: la primera hora no cuenta, cada hora o fracción se paga a 2 × IPREM, con tope de 10 h al día.">
+<meta property="og:url" content="https://rampio.me/calculadora/">
+<meta property="og:image" content="https://rampio.me/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/logo/Rampio-icono-app-oscuro.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Rampio, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0B1220"/><path d="M20 13H44V40H20Z" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 13L10 10V42L20 40M44 13L54 10V42L44 40" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/><rect x="30" y="26" width="10" height="10" fill="#5B8CF0"/><path d="M20 45H44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><rect x="20" y="47.5" width="7" height="6.5" rx="1" fill="#FFFFFF"/><rect x="37" y="47.5" width="7" height="6.5" rx="1" fill="#FFFFFF"/></svg><span>Rampio</span></a>
+    <nav class="nav" id="menu" aria-label="Principal"><a href="../">Inicio</a><a href="../como-funciona/">Cómo funciona</a><a href="../empresas/">Para empresas</a><a href="../calculadora/" aria-current="page">Calculadora</a><a href="../preguntas/">Preguntas</a><a class="btn btn-primary" href="../preguntas/#contacto">Solicitar acceso</a></nav>
+    <a class="btn btn-primary header-cta" href="../preguntas/#contacto">Solicitar acceso</a>
+    <button class="menu-btn" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero" style="padding-bottom:clamp(32px,4vw,48px)">
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Inicio</a> / Calculadora</p>
+    <h1 class="h-display">¿Cuánto te deben por esa espera?</h1>
+    <p class="lead">Mete las horas de tu última carga o descarga. Es el mismo cálculo que hace la app de Rampio en directo mientras esperas.</p>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="calc reveal" id="calc">
+      <form class="calc-in" onsubmit="return false" aria-label="Datos de la espera">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">Ejemplos</p>
+          <div class="presets">
+            <button type="button" data-preset="08:00,07:50,11:00">Getafe · 3 h</button>
+            <button type="button" data-preset="09:00,08:55,12:48">Coslada · 3 h 48</button>
+            <button type="button" data-preset="07:00,06:48,13:38">Cita 07:00 · 6 h 38</button>
+            <button type="button" data-preset="22:00,21:40,10:30">Noche · cruza dos días</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-cita">Hora de la cita</label><input id="c-cita" type="time" value="08:00" required></div>
+          <div class="field"><label for="c-llegada">Llegada real</label><input id="c-llegada" type="time" value="07:50" required></div>
+        </div>
+        <div class="field"><label for="c-fin">Fin de la carga o descarga</label><input id="c-fin" type="time" value="11:00" required><small>Si es del día siguiente, se cuenta solo: la espera cruza la medianoche.</small></div>
+        <label class="toggle"><input id="c-desde" type="checkbox"><span><b style="color:var(--ink)">Contar desde mi llegada y no desde la cita.</b><br>Por defecto la espera empieza en la hora más tardía de las dos: si llegas antes, el almacén no está obligado a atenderte.</span></label>
+        <div class="field"><label for="c-iprem">IPREM diario (€)</label><input id="c-iprem" type="number" min="0" step="0.01" value="20" inputmode="decimal"><small>20 €/día en 2026. Cada hora o fracción se paga al doble.</small></div>
+      </form>
+
+      <div class="calc-out" aria-live="polite">
+        <p class="eyebrow" style="color:var(--grey-2)">Indemnización estimada</p>
+        <div class="calc-total" id="c-total">80,00 €</div>
+        <p class="calc-sub" id="c-sub"></p>
+        <p class="calc-sub" id="c-antes" hidden style="font-size:14px">Llegaste <span id="c-antes-t"></span> antes de la cita: queda registrado, pero no cuenta.</p>
+        <div class="calc-bar">
+          <div class="tl-bar" id="c-bar" role="img" aria-label="Reparto de la espera"></div>
+          <div class="tl-legend"><span><i style="background:rgba(255,255,255,.22)"></i>Antes de la cita</span><span><i style="background:#A3ABB8"></i>Primera hora</span><span><i style="background:#5B8CF0"></i>Computable</span></div>
+        </div>
+        <table class="calc-table"><tbody id="c-table"></tbody></table>
+        <p class="calc-note">Estimación orientativa según el art. 22 de la Ley 15/2009 (redacción del RDL 3/2022). Si tu contrato pacta un importe por hora superior, se aplica el pactado. No es asesoramiento jurídico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">La regla, en seis líneas</p>
+      <h2 class="h-section">Cómo se calcula la paralización.</h2>
+    </div>
+    <div class="rules">
+      <div class="rule reveal"><h3>Cuándo empieza</h3><p>A la hora más tardía entre tu llegada real y la hora de la cita. Sin cita, desde la llegada.</p></div>
+      <div class="rule reveal"><h3>Cuándo acaba</h3><p>Cuando termina la carga o descarga, no cuando empieza: la ley habla de esperar «hasta que se concluya».</p></div>
+      <div class="rule reveal"><h3>La primera hora</h3><p>Si la espera no pasa de 1 h, no hay indemnización. Si pasa, esa primera hora se descuenta.</p></div>
+      <div class="rule reveal"><h3>Hora o fracción</h3><p>Lo que queda se redondea hacia arriba en horas: 1 h 10 min son 2 fracciones.</p></div>
+      <div class="rule reveal"><h3>El precio</h3><p>Cada fracción vale 2 × IPREM diario: 40 € con el IPREM de 2026. Tope de 10 h por día natural.</p></div>
+      <div class="rule reveal"><h3>Si dura días</h3><p>Cada día natural se calcula por separado: +25 % el segundo día y +50 % del tercero en adelante.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap reveal">
+    <h2 class="h-section">El cálculo es fácil. Lo difícil es probarlo.</h2>
+    <p class="lead">Rampio registra la llegada, la espera y el fin con GPS, fotos y sello de tiempo, para que esta cifra se sostenga.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="../como-funciona/">Ver cómo funciona</a><a class="btn btn-line" href="../preguntas/#contacto">Solicitar acceso</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Rampio, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#FFFFFF"/><path d="M20 13H44V40H20Z" fill="none" stroke="#0B1220" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 13L10 10V42L20 40M44 13L54 10V42L44 40" fill="#0B1220" fill-opacity="0.2" stroke="#0B1220" stroke-width="3.2" stroke-linejoin="round"/><rect x="30" y="26" width="10" height="10" fill="#1D5BD8"/><path d="M20 45H44" stroke="#0B1220" stroke-width="3.2" stroke-linecap="round"/><rect x="20" y="47.5" width="7" height="6.5" rx="1" fill="#0B1220"/><rect x="37" y="47.5" width="7" height="6.5" rx="1" fill="#0B1220"/></svg><span>Rampio</span></a>
+        <p style="margin:18px 0 0;max-width:320px">Registro verificable de esperas en muelle e indemnización por paralización (art. 22 de la Ley 15/2009).</p>
+      </div>
+      <div><h4>Producto</h4><ul><li><a href="../como-funciona/">Cómo funciona</a></li><li><a href="../como-funciona/#mapa">Mapa de almacenes</a></li><li><a href="../como-funciona/#pruebas">Pruebas y seguridad</a></li><li><a href="../calculadora/">Calculadora</a></li></ul></div>
+      <div><h4>Para quién</h4><ul><li><a href="../#para-quien">Autónomos</a></li><li><a href="../#para-quien">Conductores asalariados</a></li><li><a href="../empresas/">Empresas de transporte</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="../preguntas/">Preguntas frecuentes</a></li><li><a href="../preguntas/#contacto">Contacto</a></li><li><a data-mail href="#"></a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Rampio</span><span>Las cifras son estimaciones; la aplicación de la norma a cada caso concreto debe revisarla un profesional.</span></div>
+  </div>
+</footer>
+</body>
+</html>
