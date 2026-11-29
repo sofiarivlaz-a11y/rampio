@@ -118,6 +118,12 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .hero-visual .fc-1 { left: 4%; bottom: 40px; animation: floaty 6s ease-in-out infinite; }
 .hero-visual .fc-2 { right: calc(2% + 250px); top: 6px; animation: floaty 7s ease-in-out -2s infinite; }
 @keyframes floaty { 50% { transform: translateY(-8px); } }
+/* Pila de notificaciones del hero (estilo avisos de pedido) */
+.notif-stack { position: absolute; z-index: 3; width: 256px; height: 98px; --step: 62px; }
+.notif-stack .notif { left: 0; right: 0; bottom: 0; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2,.85,.25,1), opacity .6s ease, box-shadow .6s ease; will-change: transform, opacity; }
+.notif-stack .notif .muted { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notif-stack .notif.is-new .num { animation: notif-pop .9s ease; }
+@keyframes notif-pop { 0% { transform: scale(.92); } 45% { transform: scale(1.04); } 100% { transform: none; } }
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { min-height: 0; aspect-ratio: 1 / .95; max-width: 640px; width: 100%; margin: 8px auto 0; }
@@ -133,6 +139,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   .hero-visual .float-card { padding: 10px 12px; } .float-card .num { font-size: 21px; }
   .hero-visual .fc-1 { left: 0; bottom: 4%; }
   .hero-visual .fc-2 { display: none; }
+  .notif-stack { width: 206px; height: 80px; --step: 50px; }
+  .notif-stack .notif .muted { font-size: 12px; }
 }
 
 /* ── Marcos de dispositivo ── */

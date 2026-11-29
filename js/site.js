@@ -22,6 +22,51 @@ if ('IntersectionObserver' in window && !reduce) {
   $$('.reveal').forEach((el) => io.observe(el));
 } else $$('.reveal').forEach((el) => el.classList.add('in'));
 
+// ── Hero: avisos de "Estimado hoy" que se apilan y suben ──
+// Mismo cálculo que la calculadora: la primera hora no cuenta y cada hora o
+// fracción computable se paga a 2 × IPREM (20 €/día) = 40 €.
+const stack = $('.notif-stack');
+if (stack && !reduce) {
+  const POR_FRACCION = 2 * 20, MAX = 3;
+  const SITIOS = ['Getafe', 'Coslada', 'Illescas', 'Valdemoro', 'Zaragoza', 'Sagunto', 'Martorell', 'El Prat', 'Mercasevilla', 'Cabanillas', 'Mercabarna', 'Azuqueca', 'Pinto', 'Ribarroja'];
+  const ESPERAS = [60, 60, 75, 90, 105, 120, 120, 135, 150, 180, 180, 200, 225, 240, 270, 300]; // minutos computables
+  const eur = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const fmtH = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} h${m ? ' ' + String(m).padStart(2, '0') + ' min' : ''}` : `${m} min`; };
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  let ultimo = 'Getafe';
+  const place = (el, i) => {
+    el.style.zIndex = 10 - i;
+    el.style.opacity = i < 2 ? 1 : i === 2 ? .7 : 0;
+    el.style.transform = `translateY(calc(var(--step) * ${-i})) scale(${1 - i * .05})`;
+    el.style.boxShadow = i === 0 ? '' : '0 10px 24px -14px rgba(11,18,32,.3)';
+  };
+  const cards = () => $$('.notif', stack).filter((c) => !c.dataset.out);
+  cards().forEach(place);
+  function push() {
+    let sitio; do sitio = pick(SITIOS); while (sitio === ultimo); ultimo = sitio;
+    const comp = pick(ESPERAS), fr = Math.ceil(comp / 60);
+    const el = document.createElement('div');
+    el.className = 'float-card notif is-new';
+    el.innerHTML = `<div class="lab">Estimado hoy</div><div class="num" style="color:var(--ok)">+${eur(fr * POR_FRACCION)}</div><div class="muted">${fmtH(comp)} computables · ${sitio}</div>`;
+    el.style.opacity = 0; el.style.transform = 'translateY(34px) scale(.94)'; el.style.zIndex = 11;
+    stack.appendChild(el);
+    const lista = [el, ...cards().filter((c) => c !== el).reverse()];
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      lista.forEach((c, i) => {
+        place(c, i);
+        if (i >= MAX) { c.dataset.out = 1; setTimeout(() => c.remove(), 800); }
+        if (i > 0) c.classList.remove('is-new');
+      });
+    }));
+  }
+  let timer = null, visible = true;
+  const start = () => { if (!timer && visible && !document.hidden) timer = setInterval(push, 2600); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(stack);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  setTimeout(push, 1200);
+}
+
 // ── Cambio de imagen con fundido ──
 function swapImg(img, src, alt) {
   if (!img || img.getAttribute('src') === src) return;
