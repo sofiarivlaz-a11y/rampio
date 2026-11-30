@@ -10,11 +10,16 @@ const CONTACTO = 'hola@rampio.me';
 const header = $('.site-header');
 const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-$('.menu-btn')?.addEventListener('click', (e) => {
-  const open = document.body.classList.toggle('menu-open');
-  e.currentTarget.setAttribute('aria-expanded', open);
-});
-$$('.nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+const menuBtn = $('.menu-btn');
+const setMenu = (open) => { document.body.classList.toggle('menu-open', open); menuBtn?.setAttribute('aria-expanded', open); menuBtn?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Menú'); };
+menuBtn?.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$$('.nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); menuBtn?.focus(); } });
+// Tocar el fondo del panel (fuera de los enlaces) también lo cierra
+$('.nav')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) setMenu(false); });
+// Si se ensancha la ventana con el menú abierto, se cierra
+matchMedia('(min-width: 921px)').addEventListener?.('change', (m) => { if (m.matches) setMenu(false); });
+const isMobile = () => matchMedia('(max-width: 768px)').matches;
 
 // ── Aparición al entrar en pantalla ──
 if ('IntersectionObserver' in window && !reduce) {
@@ -89,6 +94,9 @@ $$('[data-gallery]').forEach((g) => {
     swapImg($('.g-stage img', set), t.dataset.src, t.dataset.alt);
     if (caption) caption.textContent = $('span', t)?.textContent || '';
     set.dataset.i = i;
+    // Móvil: puntos de posición y la pestaña activa siempre a la vista
+    $$('.g-dots i', set).forEach((d, j) => d.classList.toggle('on', j === i));
+    if (isMobile()) { const bar = $('.g-tabs', set); bar.scrollTo({ left: t.offsetLeft - bar.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); }
     restart(set);
   }
   function restart(set) {
@@ -103,6 +111,26 @@ $$('[data-gallery]').forEach((g) => {
     show(current, 0);
   }
   segBtns.forEach((b) => b.addEventListener('click', () => pick(b.dataset.view)));
+  // Móvil: puntos indicadores y deslizar el dedo sobre la captura para cambiar
+  sets.forEach((s) => {
+    const n = $$('.g-tab', s).length;
+    const dots = document.createElement('div');
+    dots.className = 'g-dots'; dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<i></i>'.repeat(n);
+    $('.g-stage', s).after(dots);
+    const stage = $('.g-stage', s);
+    let x0 = null, y0 = 0;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      g.classList.add('paused');
+      stage.dataset.swiped = '1'; setTimeout(() => delete stage.dataset.swiped, 400);
+      const i = Number(s.dataset.i || 0);
+      show(s, (i + (dx < 0 ? 1 : -1) + n) % n);
+    }, { passive: true });
+  });
   sets.forEach((s) => $$('.g-tab', s).forEach((t, i) => t.addEventListener('click', () => { g.classList.add('paused'); show(s, i); })));
   g.addEventListener('mouseenter', () => { g.classList.add('paused'); clearTimeout(timer); });
   g.addEventListener('mouseleave', () => { g.classList.remove('paused'); if (current) restart(current); });
@@ -120,6 +148,7 @@ $$('[data-tabs]').forEach((box) => {
     btns.forEach((x) => x.setAttribute('aria-selected', x === b));
     swapImg(img, b.dataset.src, b.dataset.alt);
     descs.forEach((d) => { d.hidden = d.dataset.desc !== b.dataset.key; });
+    if (isMobile()) { const bar = b.parentElement; bar.scrollTo({ left: b.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); }
     const url = $('.browser-bar .url span', box); if (url && b.dataset.url) url.textContent = b.dataset.url;
   }));
   // Flechas del teclado
@@ -133,15 +162,22 @@ $$('[data-tabs]').forEach((box) => {
 // ── Visor ampliado de capturas ──
 const lb = document.createElement('div');
 lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Captura ampliada');
-lb.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar">×</button>';
+lb.innerHTML = '<img alt=""><span class="lb-hint">Desliza para ver toda la captura · pellizca para ampliar</span><button type="button" aria-label="Cerrar">×</button>';
 document.body.appendChild(lb);
-const closeLb = () => lb.classList.remove('open');
-lb.addEventListener('click', closeLb);
+const closeLb = () => { lb.classList.remove('open', 'wide'); document.body.style.overflow = ''; };
+lb.addEventListener('click', (e) => {
+  // En móvil, con una captura ancha, tocar la imagen no cierra: hay que poder moverla.
+  if (lb.classList.contains('wide') && e.target.tagName === 'IMG') return;
+  closeLb();
+});
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 document.addEventListener('click', (e) => {
   const img = e.target.closest('.zoomable img, img.zoomable');
-  if (!img) return;
+  if (!img || img.closest('[data-swiped]')) return;
   const i = $('img', lb); i.src = img.currentSrc || img.src; i.alt = img.alt;
+  const wide = isMobile() && img.naturalWidth > img.naturalHeight;
+  lb.classList.toggle('wide', wide);
+  if (wide) { document.body.style.overflow = 'hidden'; lb.scrollTo(0, 0); }
   lb.classList.add('open'); $('button', lb).focus();
 });
 
@@ -215,6 +251,19 @@ if (calc) {
     $('#c-table', calc).innerHTML = [...rows, ...(filas.length > 1 ? filas : [])].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('') + `<tr class="total"><td>Total estimado</td><td>${eur(total)}</td></tr>`;
     $('#c-antes', calc).hidden = antes <= 0;
     $('#c-antes-t', calc).textContent = fmtH(antes);
+    if (sticky) { $('b', sticky).textContent = eur(total); $('span', sticky).textContent = par > 60 ? `${fracciones} ${fracciones === 1 ? 'fracción' : 'fracciones'} · ${fmtH(par)} de espera` : 'Sin paralización reclamable'; }
+  }
+  // Móvil: barra fija con el total mientras el resultado no se ve
+  const sticky = document.createElement('button');
+  sticky.type = 'button'; sticky.className = 'calc-sticky';
+  sticky.innerHTML = '<div><b></b><span></span></div><em>Ver desglose</em>';
+  sticky.addEventListener('click', () => $('.calc-out', calc).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+  document.body.appendChild(sticky);
+  if ('IntersectionObserver' in window) {
+    let outVis = false, inVis = false;
+    const upd = () => sticky.classList.toggle('show', inVis && !outVis);
+    new IntersectionObserver(([e]) => { outVis = e.isIntersecting; upd(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('.calc-out', calc));
+    new IntersectionObserver(([e]) => { inVis = e.isIntersecting; upd(); }).observe($('.calc-in', calc));
   }
   $$('input', calc).forEach((i) => i.addEventListener('input', run));
   $$('[data-preset]', calc).forEach((b) => b.addEventListener('click', () => {
