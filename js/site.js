@@ -24,8 +24,8 @@ const isMobile = () => matchMedia('(max-width: 768px)').matches;
 // ── Aparición al entrar en pantalla ──
 if ('IntersectionObserver' in window && !reduce) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal').forEach((el) => io.observe(el));
-} else $$('.reveal').forEach((el) => el.classList.add('in'));
+  $$('.reveal, .reveal-m').forEach((el) => io.observe(el));
+} else $$('.reveal, .reveal-m').forEach((el) => el.classList.add('in'));
 
 // ── Hero: avisos de "Estimado hoy" que se apilan y suben ──
 // Mismo cálculo que la calculadora: la primera hora no cuenta y cada hora o
@@ -92,7 +92,7 @@ $$('[data-gallery]').forEach((g) => {
     tabs.forEach((t, j) => t.setAttribute('aria-selected', j === i));
     const t = tabs[i];
     swapImg($('.g-stage img', set), t.dataset.src, t.dataset.alt);
-    if (caption) caption.textContent = $('span', t)?.textContent || '';
+    if (caption) caption.textContent = t.dataset.cap || '';
     set.dataset.i = i;
     // Móvil: puntos de posición y la pestaña activa siempre a la vista
     $$('.g-dots i', set).forEach((d, j) => d.classList.toggle('on', j === i));

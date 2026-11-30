@@ -28,8 +28,8 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../" aria-label="Rampio, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0B1220"/><path d="M20 13H44V40H20Z" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 13L10 10V42L20 40M44 13L54 10V42L44 40" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/><rect x="30" y="26" width="10" height="10" fill="#5B8CF0"/><path d="M20 45H44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><rect x="20" y="47.5" width="7" height="6.5" rx="1" fill="#FFFFFF"/><rect x="37" y="47.5" width="7" height="6.5" rx="1" fill="#FFFFFF"/></svg><span>Rampio</span></a>
-    <nav class="nav" id="menu" aria-label="Principal"><a href="../">Inicio</a><a href="../como-funciona/">Cómo funciona</a><a href="../empresas/" aria-current="page">Para empresas</a><a href="../calculadora/">Calculadora</a><a href="../preguntas/">Preguntas</a><a class="btn btn-primary" href="../preguntas/#contacto">Solicitar acceso</a></nav>
-    <a class="btn btn-primary header-cta" href="../preguntas/#contacto">Solicitar acceso</a>
+    <nav class="nav" id="menu" aria-label="Principal"><a href="../">Inicio</a><a href="../como-funciona/">Cómo funciona</a><a href="../empresas/" aria-current="page">Para empresas</a><a href="../calculadora/">Calculadora</a><a href="../preguntas/">Preguntas</a><a class="btn btn-primary" href="../preguntas/#contacto">Solicitar demo</a></nav>
+    <a class="btn btn-primary header-cta" href="../preguntas/#contacto">Solicitar demo</a>
     <button class="menu-btn" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
@@ -39,7 +39,7 @@
     <div>
       <p class="crumbs"><a href="../">Inicio</a> / Para empresas</p>
       <h1 class="h-display">Sabe qué clientes te cuestan dinero.</h1>
-      <p class="lead">Tus conductores registran las esperas desde la app. Tú ves en un panel cuántas horas pierde la flota en los muelles, cuánto puedes reclamar y qué está pendiente de cobro.</p>
+      <p class="lead">Las horas que pierde tu flota en los muelles, y cuánto puedes reclamar.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="../preguntas/#contacto">Pedir una demo</a>
         <a class="btn btn-line" href="#panel">Ver el panel</a>
@@ -66,9 +66,7 @@
 <section id="panel" style="scroll-margin-top:72px">
   <div class="wrap" data-tabs>
     <div class="section-head reveal">
-      <p class="eyebrow">El panel web</p>
       <h2 class="h-section">Toda la flota en una pantalla.</h2>
-      <p class="lead">Los mismos servicios y reclamaciones que registran tus conductores, filtrados por tu empresa. Capturas reales.</p>
     </div>
     <div class="tabs-h" role="tablist" aria-label="Vistas del panel">
       <button type="button" role="tab" aria-selected="true" data-key="resumen" data-src="../img/d/panel-resumen.webp" data-url="rampio.me/panel" data-alt="Panel: esperas de la flota con KPIs y gráfico de doce meses">Resumen</button>
@@ -81,24 +79,23 @@
       <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>rampio.me/panel</span></span><span class="sp"></span></div>
       <img data-tabs-img src="../img/d/panel-resumen.webp" alt="Panel: esperas de la flota con KPIs y gráfico de doce meses" width="2160" height="1350" loading="lazy">
     </div>
-    <div class="panel-desc" data-desc="resumen"><p><b>Esperas de la flota.</b> Horas en muelle, reclamable, sin reclamar y cobrado, por mes y por conductor.</p><p><b>Dinero en el aire.</b> El panel suma lo que nadie ha reclamado y lo que lleva más de 15 días sin respuesta, y te lleva a cada caso.</p></div>
-    <div class="panel-desc" data-desc="servicios" hidden><p><b>Cada parada, con su cifra.</b> Conductor, matrícula, almacén, espera, importe estimado y estado del expediente.</p><p><b>Emite desde aquí.</b> Las esperas pendientes tienen su botón «Emitir» para generar el expediente sin pasar por el móvil.</p></div>
-    <div class="panel-desc" data-desc="cobros" hidden><p><b>Vencimientos a la vista.</b> Expedientes enviados con días transcurridos, importe y lo cobrado.</p><p><b>Siguiente paso claro.</b> Pasados 15 días naturales sin pago, toca insistir o llevarlo a la Junta Arbitral del Transporte.</p></div>
-    <div class="panel-desc" data-desc="almacenes" hidden><p><b>Quién te hace esperar.</b> Almacenes ordenados por espera total, media, peor espera y euros reclamables.</p><p><b>Renegocia con datos.</b> Lleva a la reunión con tu cliente las horas medidas por GPS en sus recintos.</p></div>
-    <div class="panel-desc" data-desc="conductores" hidden><p><b>Tu flota.</b> Conductores con vehículo, servicios del mes y espera acumulada. Se invitan con un código o por WhatsApp.</p><p><b>Privacidad por diseño.</b> El historial anterior a entrar en la flota solo se ve si el conductor decide compartirlo.</p></div>
+    <div class="panel-desc" data-desc="resumen"><p><b>Esperas de la flota.</b> Horas en muelle, reclamable, sin reclamar y cobrado, por mes y por conductor.</p></div>
+    <div class="panel-desc" data-desc="servicios" hidden><p><b>Cada parada, con su cifra.</b> Conductor, matrícula, almacén, espera, importe estimado y estado del expediente.</p></div>
+    <div class="panel-desc" data-desc="cobros" hidden><p><b>Vencimientos a la vista.</b> Expedientes enviados con días transcurridos, importe y lo cobrado.</p></div>
+    <div class="panel-desc" data-desc="almacenes" hidden><p><b>Quién te hace esperar.</b> Almacenes ordenados por espera total, media, peor espera y euros reclamables.</p></div>
+    <div class="panel-desc" data-desc="conductores" hidden><p><b>Tu flota.</b> Conductores con vehículo, servicios del mes y espera acumulada. Se invitan con un código o por WhatsApp.</p></div>
   </div>
 </section>
 
 <section class="bg-surface">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Qué gana la empresa</p>
       <h2 class="h-section">Las esperas dejan de ser un coste invisible.</h2>
     </div>
     <div class="cards">
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3 class="h-card">Medir</h3><p>Horas perdidas y euros reclamables por cliente, conductor y almacén, con doce meses de evolución.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3 class="h-card">Reclamar</h3><p>Expedientes a nombre de la empresa, exportables en PDF y CSV, con los datos fiscales rellenados una sola vez.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-2.5-1c-1.7 0-3 1-3 2.3 0 3 6 1.4 6 4.4 0 1.3-1.3 2.3-3 2.3a3 3 0 0 1-2.6-1.2M12 6v2M12 16v2"/></svg></div><h3 class="h-card">Cobrar</h3><p>Seguimiento de cada reclamación, avisos de vencimiento y de prescripción, y conciliación de lo cobrado.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3 class="h-card">Medir</h3><p>Horas y euros por cliente y almacén.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3 class="h-card">Reclamar</h3><p>Expedientes en PDF y CSV.</p></article>
+      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-2.5-1c-1.7 0-3 1-3 2.3 0 3 6 1.4 6 4.4 0 1.3-1.3 2.3-3 2.3a3 3 0 0 1-2.6-1.2M12 6v2M12 16v2"/></svg></div><h3 class="h-card">Cobrar</h3><p>Avisos de vencimiento y cobros.</p></article>
     </div>
   </div>
 </section>
@@ -106,12 +103,11 @@
 <section>
   <div class="wrap split">
     <div class="reveal">
-      <p class="eyebrow">Cómo se pone en marcha</p>
       <h2 class="h-section">En marcha en una tarde.</h2>
       <ol class="tl-events" style="grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);margin:32px 0 0 4px">
-        <li style="padding:0 0 24px 22px"><time>Paso 1</time><b>Da de alta la empresa</b><span>CIF, domicilio fiscal y correo: lo que necesita el requerimiento.</span></li>
-        <li style="padding:0 0 24px 22px"><time>Paso 2</time><b>Invita a tus conductores</b><span>Con el código de invitación o un enlace por WhatsApp. La app es gratis para ellos.</span></li>
-        <li style="padding:0 0 0 22px"><time>Paso 3</time><b>Mira el panel</b><span>Cada servicio que registran aparece aquí, con su espera y su importe.</span></li>
+        <li style="padding:0 0 24px 22px"><time>Paso 1</time><b>Da de alta la empresa</b><span>CIF, domicilio y correo.</span></li>
+        <li style="padding:0 0 24px 22px"><time>Paso 2</time><b>Invita a tus conductores</b><span>Por código o WhatsApp. Gratis para ellos.</span></li>
+        <li style="padding:0 0 0 22px"><time>Paso 3</time><b>Mira el panel</b><span>Cada servicio, con su espera e importe.</span></li>
       </ol>
     </div>
     <div class="reveal" style="display:flex;justify-content:center;gap:20px">
@@ -123,7 +119,7 @@
 <section class="dark cta-band">
   <div class="wrap reveal">
     <h2 class="h-section">Pon cifra a las esperas de tu flota.</h2>
-    <p class="lead">Cuéntanos cuántos camiones tienes y te enseñamos el panel con tus propios datos.</p>
+    <p class="lead">Te enseñamos el panel con tus datos.</p>
     <div class="btn-row"><a class="btn btn-primary" href="../preguntas/#contacto">Pedir una demo</a><a class="btn btn-line" href="../como-funciona/">Ver la app del conductor</a></div>
   </div>
 </section>

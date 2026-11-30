@@ -63,8 +63,8 @@ def cabecera(clave):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Rampio, inicio">{ICONO}<span>Rampio</span></a>
-    <nav class="nav" id="menu" aria-label="Principal">{enlaces}<a class="btn btn-primary" href="/preguntas/#contacto">Solicitar acceso</a></nav>
-    <a class="btn btn-primary header-cta" href="/preguntas/#contacto">Solicitar acceso</a>
+    <nav class="nav" id="menu" aria-label="Principal">{enlaces}<a class="btn btn-primary" href="/preguntas/#contacto">Solicitar demo</a></nav>
+    <a class="btn btn-primary header-cta" href="/preguntas/#contacto">Solicitar demo</a>
     <button class="menu-btn" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false"><span></span></button>
   </div>
 </header>'''
